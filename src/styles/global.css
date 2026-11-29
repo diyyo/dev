@@ -44,8 +44,10 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   background-image:
-    radial-gradient(rgba(212, 0, 0, 0.04) 1px, transparent 1px);
-  background-size: 28px 28px;
+    radial-gradient(ellipse 85% 40% at 50% -8%, rgba(212, 0, 0, 0.075), transparent 70%),
+    radial-gradient(rgba(212, 0, 0, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+  background-repeat: no-repeat, repeat;
   color: var(--text);
   display: flex;
   flex-direction: column;
@@ -144,12 +146,12 @@ input:focus-visible {
 
 .nav-link--accent {
   border: 1px solid var(--accent);
-  background-color: var(--accent);
+  background: linear-gradient(135deg, #d40000 0%, #a80000 100%);
   color: #ffffff;
 }
 
 .nav-link--accent:hover {
-  background-color: var(--accent-hover);
+  background: linear-gradient(135deg, #b80000 0%, #8a0000 100%);
   border-color: var(--accent-hover);
   color: #ffffff;
 }
