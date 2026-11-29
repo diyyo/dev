@@ -5,10 +5,9 @@ author: diyyo
 project: diyyo/dev
 version: v1.0.0
 status: Released
-summary: Welcome to the official developer log and open technical forum for
-  Diyyo White Studio.
+summary: Welcome to the official developer log and open technical forum for diyyo White.
 ---
-Welcome to `**diyyo/dev**` — the official developer log, changelog archive, and open technical discussion space for **Diyyo White Studio**.
+Welcome to `diyyo/dev` — the official developer log, changelog archive, and open technical discussion space for **diyyo White**.
 
 ## What You Will Find Here
 
@@ -18,4 +17,4 @@ Welcome to `**diyyo/dev**` — the official developer log, changelog archive, an
 
 ## Join the Conversation
 
-If you have thoughts, suggestions, or questions about any project in the `diyyo` ecosystem, feel free to leave a comment below or explore the source repository at [github.com/diyyo/dev](https://github.com/diyyo/dev).
+If you have thoughts, suggestions, or questions about any project in the `diyyo` ecosystem, feel free to leave a comment below.
