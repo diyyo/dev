@@ -1,14 +1,14 @@
 ---
-title: "Welcome to diyyo Devlog"
+title: Welcome to diyyo Devlog
 pubDate: 2026-11-30
-author: "Diyyo"
-project: "diyyo/dev"
-version: "v1.0.0"
-status: "Released"
-summary: "Welcome to the official developer log and open technical forum for Diyyo White Studio."
+author: diyyo
+project: diyyo/dev
+version: v1.0.0
+status: Released
+summary: Welcome to the official developer log and open technical forum for
+  Diyyo White Studio.
 ---
-
-Welcome to **`diyyo/dev`** — the official developer log, changelog archive, and open technical discussion space for **Diyyo White Studio**.
+Welcome to `**diyyo/dev**` — the official developer log, changelog archive, and open technical discussion space for **Diyyo White Studio**.
 
 ## What You Will Find Here
 
