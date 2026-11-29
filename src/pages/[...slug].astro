@@ -54,9 +54,12 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
           <span class="badge badge--status">{entry.data.status}</span>
           <span class="badge badge--project">{entry.data.project}</span>
         </div>
-        <time datetime={entry.data.pubDate.toISOString()} class="article-date font-mono">
-          {formattedDate}
-        </time>
+        <span class="article-date">
+          By {entry.data.author} ·{' '}
+          <time datetime={entry.data.pubDate.toISOString()}>
+            {formattedDate}
+          </time>
+        </span>
       </div>
 
       <h1 class="article-title font-display">{entry.data.title}</h1>

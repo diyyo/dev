@@ -1,0 +1,61 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: devlog
+    label: Developer Log
+    type: collection
+    path: src/content/devlog
+    filename: "{primary}.md"
+    view:
+      fields:
+        - title
+        - project
+        - version
+        - status
+        - author
+        - pubDate
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: pubDate
+        label: Publish Date
+        type: date
+        required: true
+      - name: author
+        label: Author
+        type: string
+        default: Diyyo
+        required: true
+      - name: project
+        label: Project
+        type: string
+        default: diyyo/dev
+        required: true
+      - name: version
+        label: Version
+        type: string
+        default: v1.0.0
+        required: true
+      - name: status
+        label: Status
+        type: select
+        default: Released
+        required: true
+        options:
+          values:
+            - Released
+            - Beta
+            - Alpha
+            - In Progress
+            - Archived
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: body
+        label: Content
+        type: rich-text

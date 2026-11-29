@@ -108,12 +108,12 @@ const formatDate = (date: Date) =>
                 <span class="badge badge--status">{post.data.status}</span>
                 <span class="card-project font-mono">{post.data.project}</span>
               </div>
-              <time
-                datetime={post.data.pubDate.toISOString()}
-                class="card-date font-mono"
-              >
-                {formatDate(post.data.pubDate)}
-              </time>
+              <span class="card-date">
+                {post.data.author} ·{' '}
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+              </span>
             </div>
 
             <h2 class="card-title font-display">

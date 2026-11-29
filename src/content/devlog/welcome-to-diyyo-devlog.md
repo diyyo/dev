@@ -1,6 +1,7 @@
 ---
 title: "Welcome to diyyo Devlog"
 pubDate: 2026-11-30
+author: "Diyyo"
 project: "diyyo/dev"
 version: "v1.0.0"
 status: "Released"
