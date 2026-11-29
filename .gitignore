@@ -1,0 +1,15 @@
+# Dependensi & build artifacts
+node_modules/
+dist/
+.astro/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

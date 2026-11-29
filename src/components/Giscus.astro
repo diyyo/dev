@@ -1,0 +1,79 @@
+---
+// Komponen diskusi publik berbasis GitHub Discussions melalui Giscus.
+---
+
+<section class="giscus-wrapper" aria-labelledby="diskusi-heading">
+  <div class="giscus-header">
+    <div>
+      <span class="kicker">Forum Diskusi</span>
+      <h2 id="diskusi-heading" class="giscus-title">Tanggapan &amp; Diskusi Teknis</h2>
+    </div>
+    <p class="giscus-note">
+      Terhubung langsung ke GitHub Discussions repositori <code>diyyo/dev</code> (kategori <code>Developer Log</code>).
+    </p>
+  </div>
+
+  <div class="giscus-container">
+    <script
+      src="https://giscus.app/client.js"
+      data-repo="diyyo/dev"
+      data-repo-id="R_kgDOWAf4ew"
+      data-category="Developer Log"
+      data-category-id="DIC_kwDOWAf4e84DMQUn"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="bottom"
+      data-theme="noborder_dark"
+      data-lang="en"
+      crossorigin="anonymous"
+      async
+    ></script>
+  </div>
+</section>
+
+<style>
+  .giscus-wrapper {
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    padding: 1.75rem;
+  }
+
+  .giscus-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .giscus-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin: 0.4rem 0 0;
+    color: var(--text);
+  }
+
+  .giscus-note {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .giscus-note code {
+    color: var(--accent-soft);
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border);
+    padding: 0.1rem 0.35rem;
+  }
+
+  .giscus-container {
+    min-height: 120px;
+  }
+</style>

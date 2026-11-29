@@ -1,0 +1,593 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const allPosts = await getCollection('devlog');
+const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const uniqueProjects = Array.from(new Set(posts.map((post) => post.data.project)));
+const releasedCount = posts.filter((post) => post.data.status === 'Rilis').length;
+const latestPost = posts[0];
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('id-ID', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(date);
+---
+
+<BaseLayout
+  title="diyyo/dev"
+  description="Developer log resmi dan forum diskusi teknis statis dari Diyyo Studio — catatan rilis, arsitektur, dan pembaruan proyek."
+>
+  <!-- Bento Hero & Studio Identity -->
+  <section class="bento-grid hero-bento" aria-label="Identitas Studio dan Ringkasan Statistik">
+    <div class="bento-cell bento-span-8 hero-identity">
+      <div class="hero-meta-row">
+        <span class="kicker">Diyyo Development Studio</span>
+        <span class="font-mono hero-domain">dev.diyyo.my.id</span>
+      </div>
+
+      <h1 class="hero-title">
+        Catatan Pengembangan &amp; Forum Diskusi Terbuka
+      </h1>
+
+      <p class="hero-desc">
+        Arsip kronologis pembaruan perangkat lunak, keputusan arsitektur, dan changelog teknis
+        dari ekosistem <strong>diyyo</strong>. Dibangun statis sepenuhnya tanpa server berbayar.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://diyyo.my.id" class="btn btn--primary">
+          ← Kembali ke diyyo.my.id
+        </a>
+        <a
+          href="https://github.com/diyyo/dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn"
+        >
+          Repositori GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- Bento Stats Column -->
+    <div class="bento-span-4 stats-stack">
+      <div class="bento-cell stat-card">
+        <span class="stat-label font-mono">Total Pembaruan</span>
+        <div class="stat-value font-display">{posts.length}</div>
+        <span class="stat-sub font-mono">
+          {releasedCount} Rilis Stabil · {uniqueProjects.length} Proyek
+        </span>
+      </div>
+
+      <div class="bento-cell stat-card stat-card--accent">
+        <span class="stat-label font-mono">Pembaruan Terakhir</span>
+        {latestPost ? (
+          <div class="stat-latest">
+            <div class="stat-latest-badges">
+              <span class="badge badge--version">{latestPost.data.version}</span>
+              <span class="badge badge--status">{latestPost.data.status}</span>
+            </div>
+            <a href={`/${latestPost.slug}/`} class="stat-latest-title font-serif">
+              {latestPost.data.title}
+            </a>
+            <span class="stat-sub font-mono">
+              {latestPost.data.project} · {formatDate(latestPost.data.pubDate)}
+            </span>
+          </div>
+        ) : (
+          <div class="stat-sub font-mono">Belum ada pembaruan.</div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Control Bar: Live Search & Project Filter -->
+  <section class="bento-grid controls-bento" aria-label="Pencarian dan Filter Proyek">
+    <div class="bento-cell bento-span-12 control-panel">
+      <div class="search-group">
+        <label for="devlog-search" class="control-label font-mono">
+          Cari Pembaruan (Judul, Proyek, Versi, Ringkasan)
+        </label>
+        <div class="search-input-wrap">
+          <input
+            id="devlog-search"
+            type="search"
+            class="input-field"
+            placeholder="Ketik kata kunci, misal: v1.0.0 atau Astro..."
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="control-label font-mono">Filter Proyek</span>
+        <div class="filter-buttons" role="group" aria-label="Filter berdasarkan nama proyek">
+          <button
+            type="button"
+            class="filter-btn is-active"
+            data-project="all"
+            aria-pressed="true"
+          >
+            Semua ({posts.length})
+          </button>
+          {uniqueProjects.map((project) => {
+            const count = posts.filter((p) => p.data.project === project).length;
+            return (
+              <button
+                type="button"
+                class="filter-btn"
+                data-project={project}
+                aria-pressed="false"
+              >
+                {project} ({count})
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Devlog Feed -->
+  <section aria-label="Daftar Pembaruan Devlog">
+    <div class="feed-header">
+      <h2 class="feed-heading font-display">Log Pembaruan Terbaru</h2>
+      <span id="results-counter" class="font-mono results-counter">
+        Menampilkan {posts.length} dari {posts.length} entri
+      </span>
+    </div>
+
+    <div id="devlog-grid" class="bento-grid">
+      {posts.map((post, index) => {
+        const spanClass = index === 0 ? 'bento-span-8' : 'bento-span-4';
+        const searchableText = [
+          post.data.title,
+          post.data.project,
+          post.data.version,
+          post.data.status,
+          post.data.summary,
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return (
+          <article
+            class={`bento-cell devlog-card ${spanClass}`}
+            data-project={post.data.project}
+            data-search={searchableText}
+          >
+            <div class="card-top">
+              <div class="card-badges">
+                <span class="badge badge--version">{post.data.version}</span>
+                <span class="badge badge--status">{post.data.status}</span>
+              </div>
+              <time
+                datetime={post.data.pubDate.toISOString()}
+                class="card-date font-mono"
+              >
+                {formatDate(post.data.pubDate)}
+              </time>
+            </div>
+
+            <div class="card-project font-mono">
+              <span class="project-dot" aria-hidden="true"></span>
+              {post.data.project}
+            </div>
+
+            <h3 class="card-title font-display">
+              <a href={`/${post.slug}/`} class="card-link">
+                {post.data.title}
+              </a>
+            </h3>
+
+            <p class="card-summary">{post.data.summary}</p>
+
+            <div class="card-footer">
+              <a href={`/${post.slug}/`} class="read-more font-mono">
+                Baca Catatan Lengkap →
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div id="empty-state" class="bento-cell empty-state" hidden>
+      <p class="font-display empty-title">Tidak ada pembaruan yang cocok.</p>
+      <p class="font-mono empty-desc">
+        Coba ubah kata kunci pencarian atau pilih filter proyek lain.
+      </p>
+      <button type="button" id="reset-filters" class="btn">
+        Reset Pencarian &amp; Filter
+      </button>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('devlog-search') as HTMLInputElement | null;
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.devlog-card'));
+  const resultsCounter = document.getElementById('results-counter');
+  const emptyState = document.getElementById('empty-state');
+  const resetButton = document.getElementById('reset-filters');
+
+  let activeProject = 'all';
+  let searchQuery = '';
+
+  function applyFilters() {
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const cardProject = card.dataset.project ?? '';
+      const cardSearch = card.dataset.search ?? '';
+
+      const matchesProject = activeProject === 'all' || cardProject === activeProject;
+      const matchesSearch = searchQuery === '' || cardSearch.includes(searchQuery);
+
+      if (matchesProject && matchesSearch) {
+        card.hidden = false;
+        visibleCount += 1;
+      } else {
+        card.hidden = true;
+      }
+    });
+
+    if (resultsCounter) {
+      resultsCounter.textContent = `Menampilkan ${visibleCount} dari ${cards.length} entri`;
+    }
+
+    if (emptyState) {
+      emptyState.hidden = visibleCount > 0;
+    }
+  }
+
+  searchInput?.addEventListener('input', (event) => {
+    const target = event.target as HTMLInputElement;
+    searchQuery = target.value.trim().toLowerCase();
+    applyFilters();
+  });
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      activeProject = button.dataset.project ?? 'all';
+
+      filterButtons.forEach((btn) => {
+        const isCurrent = btn === button;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-pressed', String(isCurrent));
+      });
+
+      applyFilters();
+    });
+  });
+
+  resetButton?.addEventListener('click', () => {
+    activeProject = 'all';
+    searchQuery = '';
+    if (searchInput) {
+      searchInput.value = '';
+    }
+    filterButtons.forEach((btn) => {
+      const isAll = btn.dataset.project === 'all';
+      btn.classList.toggle('is-active', isAll);
+      btn.setAttribute('aria-pressed', String(isAll));
+    });
+    applyFilters();
+  });
+</script>
+
+<style>
+  .hero-bento {
+    margin-bottom: 1rem;
+  }
+
+  .hero-identity {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      linear-gradient(135deg, rgba(212, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0) 55%),
+      var(--surface);
+  }
+
+  .hero-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-domain {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.55rem;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .hero-desc {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+    margin: 0 0 1.75rem;
+    max-width: 60ch;
+  }
+
+  .hero-desc strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .stats-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .stat-card--accent {
+    border-color: var(--border-strong);
+    border-left: 3px solid var(--accent);
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+  }
+
+  .stat-value {
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--text);
+    margin: 0.25rem 0;
+  }
+
+  .stat-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .stat-latest {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .stat-latest-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .stat-latest-title {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--text);
+    transition: color 0.15s ease;
+  }
+
+  .stat-latest-title:hover {
+    color: var(--accent-soft);
+  }
+
+  /* Controls */
+  .controls-bento {
+    margin-bottom: 2rem;
+  }
+
+  .control-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: end;
+  }
+
+  .control-label {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filter-btn {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.55rem 0.85rem;
+    background-color: var(--bg);
+    color: var(--text-muted);
+    border: 1px solid var(--border-strong);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .filter-btn.is-active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* Feed Header */
+  .feed-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .feed-heading {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--text);
+  }
+
+  .results-counter {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  /* Devlog Card */
+  .devlog-card {
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .devlog-card:hover {
+    border-color: var(--accent);
+    background-color: var(--surface-elevated);
+  }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .card-date {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  .card-project {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.65rem;
+  }
+
+  .project-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent);
+    display: inline-block;
+  }
+
+  .card-title {
+    margin: 0 0 0.75rem;
+    font-size: 1.45rem;
+    line-height: 1.25;
+    color: var(--text);
+  }
+
+  .bento-span-8 .card-title {
+    font-size: 1.85rem;
+  }
+
+  .card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .card-summary {
+    margin: 0 0 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .card-footer {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .read-more {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  .devlog-card:hover .read-more {
+    color: var(--accent-soft);
+  }
+
+  /* Empty State */
+  .empty-state {
+    margin-top: 1rem;
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+
+  .empty-title {
+    font-size: 1.4rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .empty-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0 0 1.5rem;
+  }
+
+  @media (max-width: 960px) {
+    .control-panel {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
