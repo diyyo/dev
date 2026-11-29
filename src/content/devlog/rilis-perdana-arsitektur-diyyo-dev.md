@@ -1,42 +1,40 @@
 ---
-title: "Rilis Perdana diyyo/dev: Arsitektur Devlog Statis di Cloudflare Pages"
+title: "Inaugural Release of diyyo/dev: Static Devlog Architecture on Cloudflare Pages"
 pubDate: 2026-11-30
 project: "diyyo/dev"
 version: "v1.0.0"
-status: "Rilis"
-summary: "Peluncuran portal developer log dan forum diskusi teknis berbasis Astro dengan arsitektur statis murni, zero-cost hosting di Cloudflare Pages, dan integrasi GitHub Discussions."
+status: "Released"
+summary: "Launch of the official developer log and open technical forum powered by Astro, pure static architecture on Cloudflare Pages, and GitHub Discussions integration."
 ---
 
-Portal **`diyyo/dev`** resmi diluncurkan sebagai pusat dokumentasi perjalanan pengembangan perangkat lunak, catatan rilis (*changelog*), serta ruang diskusi teknis terbuka bagi seluruh proyek di bawah naungan Diyyo Studio.
+The **`diyyo/dev`** portal is officially live as our central hub for software engineering notes, release changelogs, and open technical discussions across all Diyyo White Studio projects.
 
-## Mengapa Arsitektur Statis Murni?
+## Why Pure Static Architecture?
 
-Kami merancang proyek ini dengan prinsip **zero server cost** dan **zero secret exposure**. Seluruh halaman dikompilasi menjadi HTML, CSS, dan aset statis pada saat *build* menggunakan **Astro**, lalu disajikan langsung melalui jaringan edge **Cloudflare Pages** pada domain utama `https://dev.diyyo.my.id`.
+We designed this project around **zero server cost** and **zero secret exposure**. Every page is pre-rendered into static HTML, CSS, and assets at build time with **Astro**, then served globally from **Cloudflare Pages** at `https://dev.diyyo.my.id`.
 
-> Kesederhanaan arsitektur adalah fondasi keandalan jangka panjang: tanpa database yang perlu dirawat, tanpa server backend berbayar, dan tanpa kredensial sensitif di dalam repositori publik.
+> Architectural simplicity is the foundation of long-term reliability: no database to maintain, no paid backend servers, and no sensitive credentials stored in a public repository.
 
-### Komponen Utama Sistem
+### Core Stack Overview
 
-| Lapisan | Teknologi | Peran |
+| Layer | Technology | Role |
 | :--- | :--- | :--- |
-| Framework | Astro (`output: 'static'`) | Generasi halaman statis & Content Collections |
-| Styling | Vanilla CSS (Bento Grid) | Tema gelap kontras tinggi dengan sudut geometris tajam |
-| Pencarian | Vanilla JavaScript | Filter proyek & pencarian langsung sisi klien |
-| Forum Diskusi | Giscus + GitHub Discussions | Komentar publik terautentikasi GitHub |
-| Hosting | Cloudflare Pages | Deployment otomatis dari repositori `diyyo/dev` |
+| Framework | Astro (`output: 'static'`) | Static site generation & validated Content Collections |
+| Styling | Vanilla CSS (diyyo White) | High-contrast white canvas with crimson `#d40000` accents & sharp `0px` geometry |
+| Search & Filter | Vanilla JavaScript | Instant client-side search & project category filtering |
+| Discussion Forum | Giscus + GitHub Discussions | Public technical threads authenticated via GitHub |
+| Hosting | Cloudflare Pages | Automated static deployment from `diyyo/dev` |
 
-## Konfigurasi Kanonis & Sitemap
+## Canonical & Sitemap Configuration
 
-Untuk memastikan seluruh rute, tag `<link rel="canonical">`, dan `sitemap-index.xml` mengarah langsung ke root domain utama tanpa subpath tambahan, `astro.config.mjs` dikonfigurasi secara eksplisit sebagai berikut:
+To ensure all routes, `<link rel="canonical">` tags, and `/sitemap-index.xml` resolve directly from the root domain without any subpath prefix, `astro.config.mjs` is configured explicitly:
 
 ```js
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://dev.diyyo.my.id',
   output: 'static',
-  integrations: [sitemap()],
   markdown: {
     shikiConfig: {
       theme: 'github-dark-high-contrast',
@@ -46,8 +44,8 @@ export default defineConfig({
 });
 ```
 
-## Langkah Selanjutnya
+## What's Next
 
-Pada pembaruan berikutnya, kami akan mulai mempublikasikan catatan rilis berkala untuk proyek-proyek aktif lainnya serta membuka kategori diskusi **Devlog** di GitHub Discussions agar masukan dari komunitas dapat langsung terhubung di bagian bawah setiap artikel.
+In upcoming updates, we will publish regular engineering notes for active projects and use the **Developer Log** category in GitHub Discussions so community feedback connects directly at the bottom of every post.
 
-Silakan gunakan kolom diskusi di bawah ini apabila Anda memiliki pertanyaan atau masukan terkait arsitektur `diyyo/dev`.
+Feel free to leave a comment or question below regarding the `diyyo/dev` architecture.

@@ -10,7 +10,7 @@ interface Props {
 
 const {
   title,
-  description = 'Catatan pengembangan, rilis perangkat lunak, dan forum diskusi terbuka dari Diyyo Studio.',
+  description = 'Official developer log, release notes, and open technical discussion forum for Diyyo Studio.',
   ogType = 'website',
   publishedTime,
 } = Astro.props;
@@ -20,10 +20,11 @@ const fullTitle = title === 'diyyo/dev' ? 'diyyo/dev — Developer Log & Forum' 
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="generator" content={Astro.generator} />
 
     <title>{fullTitle}</title>
@@ -44,31 +45,31 @@ const fullTitle = title === 'diyyo/dev' ? 'diyyo/dev — Developer Log & Forum' 
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Google Fonts: Kaisei Tokumin, Neuton, JetBrains Mono, Inter -->
+    <!-- Google Fonts: Tiro Tamil, Noto Serif JP, Kaisei Tokumin, Neuton, JetBrains Mono, Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Kaisei+Tokumin:wght@500;700&family=Neuton:ital,wght@0,400;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Kaisei+Tokumin:wght@500;700&family=Neuton:ital,wght@0,400;0,700;1,400&family=Noto+Serif+JP:wght@400;500;700&family=Tiro+Tamil&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <header class="site-topbar">
       <div class="container topbar-inner">
-        <a href="/" class="brand-mark" aria-label="Beranda diyyo/dev">
+        <a href="/" class="brand-mark" aria-label="diyyo/dev Home">
           <span class="brand-square" aria-hidden="true"></span>
-          <span>diyyo/dev</span>
+          <span><span class="u-color-red">D</span>IYYO / DEV</span>
         </a>
 
-        <nav class="topbar-links" aria-label="Navigasi utama">
-          <a href="/" class="nav-link">Devlog</a>
+        <nav class="topbar-links" aria-label="Primary Navigation">
+          <a href="/" class="nav-link"><span class="u-color-red">D</span>EVLOG</a>
           <a
             href="https://github.com/diyyo/dev"
             target="_blank"
             rel="noopener noreferrer"
             class="nav-link"
           >
-            GitHub
+            <span class="u-color-red">G</span>ITHUB
           </a>
           <a href="https://diyyo.my.id" class="nav-link nav-link--accent">
             diyyo.my.id ↗
@@ -85,13 +86,13 @@ const fullTitle = title === 'diyyo/dev' ? 'diyyo/dev — Developer Log & Forum' 
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>© {new Date().getFullYear()} Diyyo Studio — Arsitektur Statis di Cloudflare Pages</span>
+        <span>© {new Date().getFullYear()} Diyyo White Studio — Static Architecture on Cloudflare Pages</span>
         <div class="footer-links">
-          <a href="/">Beranda</a>
+          <a href="/">Home</a>
           <a href="/sitemap-index.xml">Sitemap</a>
-          <a href="https://diyyo.my.id">Situs Utama</a>
+          <a href="https://diyyo.my.id">Main Site</a>
           <a href="https://github.com/diyyo/dev" target="_blank" rel="noopener noreferrer">
-            Repositori
+            Repository
           </a>
         </div>
       </div>

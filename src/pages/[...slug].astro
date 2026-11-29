@@ -28,10 +28,9 @@ interface Props {
 const { entry, prevPost, nextPost } = Astro.props;
 const { Content } = await entry.render();
 
-const formattedDate = new Intl.DateTimeFormat('id-ID', {
-  weekday: 'long',
-  day: '2-digit',
+const formattedDate = new Intl.DateTimeFormat('en-US', {
   month: 'long',
+  day: '2-digit',
   year: 'numeric',
 }).format(entry.data.pubDate);
 ---
@@ -43,45 +42,25 @@ const formattedDate = new Intl.DateTimeFormat('id-ID', {
   publishedTime={entry.data.pubDate.toISOString()}
 >
   <article class="devlog-article">
-    <!-- Breadcrumb -->
     <div class="article-breadcrumb">
-      <a href="/" class="btn">← Semua Devlog</a>
-      <span class="font-mono breadcrumb-path">/{entry.slug}</span>
+      <a href="/" class="btn">← All Devlogs</a>
     </div>
 
-    <!-- Bento Article Header -->
-    <header class="bento-grid article-header-grid">
-      <div class="bento-cell bento-span-8 article-title-cell">
+    <!-- Clean Single-Block Article Header -->
+    <header class="bento-cell article-header">
+      <div class="article-meta-row">
         <div class="article-badges">
           <span class="badge badge--version">{entry.data.version}</span>
           <span class="badge badge--status">{entry.data.status}</span>
           <span class="badge badge--project">{entry.data.project}</span>
         </div>
-
-        <h1 class="article-title font-display">{entry.data.title}</h1>
-        <p class="article-summary font-serif">{entry.data.summary}</p>
+        <time datetime={entry.data.pubDate.toISOString()} class="article-date font-mono">
+          {formattedDate}
+        </time>
       </div>
 
-      <aside class="bento-cell bento-span-4 article-meta-cell" aria-label="Metadata Rilis">
-        <div class="meta-item">
-          <span class="meta-label font-mono">Proyek</span>
-          <span class="meta-value font-mono">{entry.data.project}</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label font-mono">Versi</span>
-          <span class="meta-value font-mono">{entry.data.version}</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label font-mono">Status</span>
-          <span class="meta-value font-mono">{entry.data.status}</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label font-mono">Tanggal Publikasi</span>
-          <time datetime={entry.data.pubDate.toISOString()} class="meta-value font-mono">
-            {formattedDate}
-          </time>
-        </div>
-      </aside>
+      <h1 class="article-title font-display">{entry.data.title}</h1>
+      <p class="article-summary font-serif">{entry.data.summary}</p>
     </header>
 
     <!-- Markdown Body -->
@@ -92,35 +71,31 @@ const formattedDate = new Intl.DateTimeFormat('id-ID', {
     </div>
 
     <!-- Previous / Next Navigation -->
-    <nav class="bento-grid post-nav" aria-label="Navigasi Artikel Devlog">
-      <div class="bento-cell bento-span-6 nav-card">
-        <span class="nav-direction font-mono">← Devlog Sebelumnya</span>
-        {prevPost ? (
-          <a href={`/${prevPost.slug}/`} class="nav-post-link">
-            <span class="nav-post-meta font-mono">
-              {prevPost.data.project} · {prevPost.data.version}
-            </span>
-            <span class="nav-post-title font-display">{prevPost.data.title}</span>
-          </a>
-        ) : (
-          <span class="nav-empty font-mono">Ini adalah catatan pertama.</span>
-        )}
-      </div>
+    {(prevPost || nextPost) && (
+      <nav class="bento-grid post-nav" aria-label="Devlog Post Navigation">
+        <div class="bento-cell bento-span-6 nav-card">
+          <span class="nav-direction font-mono">← Previous</span>
+          {prevPost ? (
+            <a href={`/${prevPost.slug}/`} class="nav-post-link">
+              <span class="nav-post-title font-display">{prevPost.data.title}</span>
+            </a>
+          ) : (
+            <span class="nav-empty font-mono">Earliest entry</span>
+          )}
+        </div>
 
-      <div class="bento-cell bento-span-6 nav-card nav-card--next">
-        <span class="nav-direction font-mono">Devlog Berikutnya →</span>
-        {nextPost ? (
-          <a href={`/${nextPost.slug}/`} class="nav-post-link">
-            <span class="nav-post-meta font-mono">
-              {nextPost.data.project} · {nextPost.data.version}
-            </span>
-            <span class="nav-post-title font-display">{nextPost.data.title}</span>
-          </a>
-        ) : (
-          <span class="nav-empty font-mono">Anda berada di rilis terbaru.</span>
-        )}
-      </div>
-    </nav>
+        <div class="bento-cell bento-span-6 nav-card nav-card--next">
+          <span class="nav-direction font-mono">Next →</span>
+          {nextPost ? (
+            <a href={`/${nextPost.slug}/`} class="nav-post-link">
+              <span class="nav-post-title font-display">{nextPost.data.title}</span>
+            </a>
+          ) : (
+            <span class="nav-empty font-mono">Latest release</span>
+          )}
+        </div>
+      </nav>
+    )}
 
     <!-- Giscus Public Discussion -->
     <Giscus />
@@ -129,86 +104,51 @@ const formattedDate = new Intl.DateTimeFormat('id-ID', {
 
 <style>
   .article-breadcrumb {
+    margin-bottom: 1rem;
+  }
+
+  .article-header {
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--accent);
+  }
+
+  .article-meta-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .breadcrumb-path {
-    font-size: 0.78rem;
-    color: var(--text-dim);
-  }
-
-  .article-header-grid {
-    margin-bottom: 1rem;
-  }
-
-  .article-title-cell {
-    background:
-      linear-gradient(135deg, rgba(212, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0) 60%),
-      var(--surface);
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
   }
 
   .article-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-bottom: 1.25rem;
+    gap: 0.4rem;
+  }
+
+  .article-date {
+    font-size: 0.8rem;
+    color: var(--text-dim);
   }
 
   .article-title {
-    font-size: clamp(1.85rem, 3.4vw, 2.75rem);
-    line-height: 1.15;
-    margin: 0 0 1rem;
+    font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+    line-height: 1.2;
+    margin: 0 0 0.85rem;
     color: var(--text);
-    letter-spacing: -0.02em;
+    font-weight: 400;
   }
 
   .article-summary {
-    font-size: 1.3rem;
-    line-height: 1.5;
+    font-size: 1.15rem;
+    line-height: 1.55;
     color: var(--text-muted);
     margin: 0;
   }
 
-  .article-meta-cell {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.9rem;
-    border-left: 3px solid var(--accent);
-  }
-
-  .meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding-bottom: 0.65rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .meta-item:last-child {
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-
-  .meta-label {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-dim);
-  }
-
-  .meta-value {
-    font-size: 0.88rem;
-    color: var(--text);
-  }
-
   .article-body-cell {
-    padding: 2.5rem;
+    padding: 2.25rem;
     margin-bottom: 1rem;
   }
 
@@ -219,12 +159,13 @@ const formattedDate = new Intl.DateTimeFormat('id-ID', {
   .nav-card {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
-    transition: border-color 0.15s ease;
+    gap: 0.45rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .nav-card:hover {
     border-color: var(--accent);
+    box-shadow: 0 3px 0 0 var(--accent);
   }
 
   .nav-card--next {
@@ -235,28 +176,18 @@ const formattedDate = new Intl.DateTimeFormat('id-ID', {
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--accent-soft);
-  }
-
-  .nav-post-link {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .nav-post-meta {
-    font-size: 0.75rem;
-    color: var(--text-dim);
+    color: var(--accent);
+    font-weight: 600;
   }
 
   .nav-post-title {
-    font-size: 1.15rem;
-    line-height: 1.3;
+    font-size: 1.1rem;
+    line-height: 1.35;
     color: var(--text);
   }
 
   .nav-card:hover .nav-post-title {
-    color: var(--accent-soft);
+    color: var(--accent);
   }
 
   .nav-empty {
