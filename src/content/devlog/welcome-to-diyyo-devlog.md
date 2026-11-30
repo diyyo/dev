@@ -2,9 +2,7 @@
 title: Welcome to diyyo Devlog
 pubDate: 2026-11-30
 author: diyyo
-project: diyyo/dev
-version: v1.0.0
-status: Released
+status: Announcement
 summary: Welcome to the official developer log and open technical forum for diyyo White.
 ---
 Welcome to `diyyo/dev` — the official developer log, changelog archive, and open technical discussion space for **diyyo White**.
