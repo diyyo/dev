@@ -1,23 +1,25 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
 
-const allPosts = await getCollection('devlog');
-const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const allPosts = await getCollection("devlog");
+const posts = allPosts.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
 
 const uniqueProjects = Array.from(
   new Set(
     posts
       .map((post) => post.data.project?.trim())
-      .filter((project): project is string => Boolean(project))
-  )
+      .filter((project): project is string => Boolean(project)),
+  ),
 );
 
 const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: '2-digit',
-    year: 'numeric',
+  new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
   }).format(date);
 ---
 
@@ -28,11 +30,15 @@ const formatDate = (date: Date) =>
   <!-- Clean Editorial Header -->
   <section class="hero-block animate-in" aria-label="Studio Identity">
     <div class="hero-top">
-      <span class="kicker">Diyyo White Studio</span>
+      <span class="kicker">diyyo White</span>
       <span class="hero-stats font-mono">
-        {posts.length} {posts.length === 1 ? 'Update' : 'Updates'}
+        {posts.length} {posts.length === 1 ? "Update" : "Updates"}
         {uniqueProjects.length > 0 && (
-          <> · {uniqueProjects.length} {uniqueProjects.length === 1 ? 'Project' : 'Projects'}</>
+          <>
+            {" "}
+            · {uniqueProjects.length}{" "}
+            {uniqueProjects.length === 1 ? "Project" : "Projects"}
+          </>
         )}
       </span>
     </div>
@@ -42,12 +48,15 @@ const formatDate = (date: Date) =>
     </h1>
 
     <p class="hero-desc">
-      Release notes, engineering logs, and open technical discussions across the <strong>diyyo</strong> ecosystem.
+      Release notes, engineering logs, and open technical discussions.
     </p>
   </section>
 
   <!-- Minimal Search & Project Filter -->
-  <section class="controls-bar animate-in animate-delay-1" aria-label="Search and Filter">
+  <section
+    class="controls-bar animate-in animate-delay-1"
+    aria-label="Search and Filter"
+  >
     <div class="search-wrap">
       <input
         id="devlog-search"
@@ -87,9 +96,9 @@ const formatDate = (date: Date) =>
   <section aria-label="Devlog Entries">
     <div id="devlog-grid" class="bento-grid">
       {posts.map((post, index) => {
-        const spanClass = index === 0 ? 'bento-span-12' : 'bento-span-6';
-        const projectName = post.data.project?.trim() ?? '';
-        const versionTag = post.data.version?.trim() ?? '';
+        const spanClass = index === 0 ? "bento-span-12" : "bento-span-6";
+        const projectName = post.data.project?.trim() ?? "";
+        const versionTag = post.data.version?.trim() ?? "";
         const searchableText = [
           post.data.title,
           projectName,
@@ -99,7 +108,7 @@ const formatDate = (date: Date) =>
           post.data.summary,
         ]
           .filter(Boolean)
-          .join(' ')
+          .join(" ")
           .toLowerCase();
 
         return (
@@ -110,12 +119,16 @@ const formatDate = (date: Date) =>
           >
             <div class="card-meta">
               <div class="card-badges">
-                {versionTag && <span class="badge badge--version">{versionTag}</span>}
+                {versionTag && (
+                  <span class="badge badge--version">{versionTag}</span>
+                )}
                 <span class="badge badge--status">{post.data.status}</span>
-                {projectName && <span class="card-project font-mono">{projectName}</span>}
+                {projectName && (
+                  <span class="card-project font-mono">{projectName}</span>
+                )}
               </div>
               <span class="card-date">
-                {post.data.author} ·{' '}
+                {post.data.author} ·{" "}
                 <time datetime={post.data.pubDate.toISOString()}>
                   {formatDate(post.data.pubDate)}
                 </time>
@@ -144,24 +157,32 @@ const formatDate = (date: Date) =>
 </BaseLayout>
 
 <script>
-  const searchInput = document.getElementById('devlog-search') as HTMLInputElement | null;
-  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('.devlog-card'));
-  const emptyState = document.getElementById('empty-state');
-  const resetButton = document.getElementById('reset-filters');
+  const searchInput = document.getElementById(
+    "devlog-search",
+  ) as HTMLInputElement | null;
+  const filterButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(".filter-btn"),
+  );
+  const cards = Array.from(
+    document.querySelectorAll<HTMLElement>(".devlog-card"),
+  );
+  const emptyState = document.getElementById("empty-state");
+  const resetButton = document.getElementById("reset-filters");
 
-  let activeProject = 'all';
-  let searchQuery = '';
+  let activeProject = "all";
+  let searchQuery = "";
 
   function applyFilters() {
     let visibleCount = 0;
 
     cards.forEach((card) => {
-      const cardProject = card.dataset.project ?? '';
-      const cardSearch = card.dataset.search ?? '';
+      const cardProject = card.dataset.project ?? "";
+      const cardSearch = card.dataset.search ?? "";
 
-      const matchesProject = activeProject === 'all' || cardProject === activeProject;
-      const matchesSearch = searchQuery === '' || cardSearch.includes(searchQuery);
+      const matchesProject =
+        activeProject === "all" || cardProject === activeProject;
+      const matchesSearch =
+        searchQuery === "" || cardSearch.includes(searchQuery);
 
       if (matchesProject && matchesSearch) {
         card.hidden = false;
@@ -176,36 +197,36 @@ const formatDate = (date: Date) =>
     }
   }
 
-  searchInput?.addEventListener('input', (event) => {
+  searchInput?.addEventListener("input", (event) => {
     const target = event.target as HTMLInputElement;
     searchQuery = target.value.trim().toLowerCase();
     applyFilters();
   });
 
   filterButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      activeProject = button.dataset.project ?? 'all';
+    button.addEventListener("click", () => {
+      activeProject = button.dataset.project ?? "all";
 
       filterButtons.forEach((btn) => {
         const isCurrent = btn === button;
-        btn.classList.toggle('is-active', isCurrent);
-        btn.setAttribute('aria-pressed', String(isCurrent));
+        btn.classList.toggle("is-active", isCurrent);
+        btn.setAttribute("aria-pressed", String(isCurrent));
       });
 
       applyFilters();
     });
   });
 
-  resetButton?.addEventListener('click', () => {
-    activeProject = 'all';
-    searchQuery = '';
+  resetButton?.addEventListener("click", () => {
+    activeProject = "all";
+    searchQuery = "";
     if (searchInput) {
-      searchInput.value = '';
+      searchInput.value = "";
     }
     filterButtons.forEach((btn) => {
-      const isAll = btn.dataset.project === 'all';
-      btn.classList.toggle('is-active', isAll);
-      btn.setAttribute('aria-pressed', String(isAll));
+      const isAll = btn.dataset.project === "all";
+      btn.classList.toggle("is-active", isAll);
+      btn.setAttribute("aria-pressed", String(isAll));
     });
     applyFilters();
   });
@@ -218,7 +239,9 @@ const formatDate = (date: Date) =>
     border-left: 3px solid var(--accent);
     background: var(--hero-grad);
     margin-bottom: 1.5rem;
-    transition: background 0.25s ease, border-color 0.25s ease;
+    transition:
+      background 0.25s ease,
+      border-color 0.25s ease;
   }
 
   .hero-top {
@@ -362,7 +385,7 @@ const formatDate = (date: Date) =>
   }
 
   .card-link::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
   }

@@ -227,7 +227,16 @@ input:focus-visible {
 .nav-link--theme {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
+  padding: 0.45rem 0.6rem;
+}
+
+.nav-link--theme svg {
+  transition: transform 0.25s ease;
+}
+
+.nav-link--theme:hover svg {
+  transform: rotate(15deg);
 }
 
 .nav-link--accent {
