@@ -28,6 +28,9 @@ interface Props {
 const { entry, prevPost, nextPost } = Astro.props;
 const { Content } = await entry.render();
 
+const projectName = entry.data.project?.trim();
+const versionTag = entry.data.version?.trim();
+
 const formattedDate = new Intl.DateTimeFormat('en-US', {
   month: 'long',
   day: '2-digit',
@@ -42,17 +45,17 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
   publishedTime={entry.data.pubDate.toISOString()}
 >
   <article class="devlog-article">
-    <div class="article-breadcrumb">
+    <div class="article-breadcrumb animate-in">
       <a href="/" class="btn">← All Devlogs</a>
     </div>
 
     <!-- Clean Single-Block Article Header -->
-    <header class="bento-cell article-header">
+    <header class="bento-cell article-header animate-in">
       <div class="article-meta-row">
         <div class="article-badges">
-          <span class="badge badge--version">{entry.data.version}</span>
+          {versionTag && <span class="badge badge--version">{versionTag}</span>}
           <span class="badge badge--status">{entry.data.status}</span>
-          <span class="badge badge--project">{entry.data.project}</span>
+          {projectName && <span class="badge badge--project">{projectName}</span>}
         </div>
         <span class="article-date">
           By {entry.data.author} ·{' '}
@@ -67,7 +70,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
     </header>
 
     <!-- Markdown Body -->
-    <div class="bento-cell article-body-cell">
+    <div class="bento-cell article-body-cell animate-in animate-delay-1">
       <div class="prose">
         <Content />
       </div>
@@ -75,7 +78,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
 
     <!-- Previous / Next Navigation -->
     {(prevPost || nextPost) && (
-      <nav class="bento-grid post-nav" aria-label="Devlog Post Navigation">
+      <nav class="bento-grid post-nav animate-in animate-delay-2" aria-label="Devlog Post Navigation">
         <div class="bento-cell bento-span-6 nav-card">
           <span class="nav-direction font-mono">← Previous</span>
           {prevPost ? (
@@ -113,7 +116,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
   .article-header {
     margin-bottom: 1rem;
     border-left: 3px solid var(--accent);
-    background: linear-gradient(90deg, rgba(212, 0, 0, 0.05) 0%, rgba(255, 255, 255, 0.98) 55%);
+    background: var(--article-grad);
   }
 
   .article-meta-row {
@@ -132,7 +135,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
   }
 
   .article-date {
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: var(--text-dim);
   }
 
@@ -164,12 +167,12 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .nav-card:hover {
     border-color: var(--accent);
     box-shadow: 0 3px 0 0 var(--accent);
+    transform: translateY(-2px);
   }
 
   .nav-card--next {
@@ -177,7 +180,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
   }
 
   .nav-direction {
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--accent);

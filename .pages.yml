@@ -33,25 +33,16 @@ content:
       - name: project
         label: Project
         type: string
-        default: diyyo/dev
-        required: true
+        required: false
       - name: version
         label: Version
         type: string
-        default: v1.0.0
-        required: true
+        required: false
       - name: status
         label: Status
-        type: select
+        type: string
         default: Released
         required: true
-        options:
-          values:
-            - Released
-            - Beta
-            - Alpha
-            - In Progress
-            - Archived
       - name: summary
         label: Summary
         type: text

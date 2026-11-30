@@ -2,36 +2,49 @@
 // Public discussion component powered by GitHub Discussions via Giscus.
 ---
 
-<section class="giscus-wrapper" aria-labelledby="discussion-heading">
+<section class="giscus-wrapper animate-in animate-delay-2" aria-labelledby="discussion-heading">
   <div class="giscus-header">
     <div>
       <span class="kicker">Discussion Forum</span>
       <h2 id="discussion-heading" class="giscus-title">
-        <span class="u-color-red">D</span>ISCUSSION
+        <span class="u-color-red">F</span>EEDBACK &amp; TECHNICAL DISCUSSION
       </h2>
     </div>
-    <p class="giscus-note">Write your feedback or technical discussion here.</p>
+    <p class="giscus-note">
+      Connected directly to GitHub Discussions in <code>diyyo/dev</code> (category: <code>Developer Log</code>).
+    </p>
   </div>
 
-  <div class="giscus-container">
-    <script
-      src="https://giscus.app/client.js"
-      data-repo="diyyo/dev"
-      data-repo-id="R_kgDOWAf4ew"
-      data-category="Developer Log"
-      data-category-id="DIC_kwDOWAf4e84DMQUn"
-      data-mapping="pathname"
-      data-strict="0"
-      data-reactions-enabled="1"
-      data-emit-metadata="0"
-      data-input-position="bottom"
-      data-theme="noborder_light"
-      data-lang="en"
-      crossorigin="anonymous"
-      async
-    ></script>
-  </div>
+  <div class="giscus-container" id="giscus-mount"></div>
 </section>
+
+<script is:inline>
+  (function () {
+    const mount = document.getElementById('giscus-mount');
+    if (!mount || mount.hasChildNodes()) return;
+
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    const giscusTheme = currentTheme === 'dark' ? 'noborder_dark' : 'noborder_light';
+
+    const script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.setAttribute('data-repo', 'diyyo/dev');
+    script.setAttribute('data-repo-id', 'R_kgDOWAf4ew');
+    script.setAttribute('data-category', 'Developer Log');
+    script.setAttribute('data-category-id', 'DIC_kwDOWAf4e84DMQUn');
+    script.setAttribute('data-mapping', 'pathname');
+    script.setAttribute('data-strict', '0');
+    script.setAttribute('data-reactions-enabled', '1');
+    script.setAttribute('data-emit-metadata', '0');
+    script.setAttribute('data-input-position', 'bottom');
+    script.setAttribute('data-theme', giscusTheme);
+    script.setAttribute('data-lang', 'en');
+    script.setAttribute('crossorigin', 'anonymous');
+    script.async = true;
+
+    mount.appendChild(script);
+  })();
+</script>
 
 <style>
   .giscus-wrapper {
@@ -39,6 +52,7 @@
     border: 1px solid var(--border);
     background-color: var(--bg);
     padding: 1.75rem;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
   }
 
   .giscus-header {
@@ -64,15 +78,15 @@
 
   .giscus-note {
     margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
     color: var(--text-muted);
   }
 
   .giscus-note code {
-    color: var(--accent);
+    color: var(--accent-soft-text);
     background-color: var(--accent-soft);
-    border: 1px solid #f0c2c4;
+    border: 1px solid var(--accent-soft-border);
     padding: 0.1rem 0.35rem;
   }
 
