@@ -28,7 +28,7 @@ content:
       - name: author
         label: Author
         type: string
-        default: Diyyo
+        default: diyyo
         required: true
       - name: project
         label: Project
